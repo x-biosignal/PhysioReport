@@ -7,7 +7,9 @@ Difference (MCID) thresholds, classifying each change as `"no change"`
 clears measurement error) or `"clinically meaningful (>MCID)"`.
 Thresholds are compared to the absolute change and are
 boundary-inclusive (a change exactly equal to the MDC is
-`"detectable"`). The `direction` of benefit is tracked separately so
+`"detectable"`). The subtraction tolerance is one machine epsilon times
+the larger absolute score, capped at the threshold times the square root
+of machine epsilon. The `direction` of benefit is tracked separately so
 decrease-is-good metrics (pain, timed tests) are handled correctly.
 
 ## Usage
@@ -21,15 +23,21 @@ annotateChange(pre, post, mdc, mcid, direction = "increase")
 - pre, post:
 
   Numeric vectors of pre- and post-intervention scores (one element per
-  metric); may be named to label the metrics.
+  metric). Fully named scores are paired by unique metric name in the
+  order of `pre`. With incomplete names, scores pair by position and any
+  labels supplied at the same position must agree. Factors are rejected
+  for scores and thresholds. Convert their labels to the intended
+  numeric scale before calling this function.
 
 - mdc, mcid:
 
   Numeric MDC / MCID thresholds (positive), a scalar recycled across
-  metrics or a vector matching `pre`. Obtain the MDC from
-  [`PhysioExperiment::mdc()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mdc.html)
+  metrics or a vector matching `pre`. Named threshold and direction
+  vectors are aligned to the labelled scores by metric name. Obtain the
+  MDC from
+  [`PhysioExperiment::mdc()`](https://rdrr.io/pkg/PhysioExperiment/man/mdc.html)
   (or
-  [`PhysioMoCap::mdc()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mdc.html));
+  [`PhysioMoCap::mdc()`](https://rdrr.io/pkg/PhysioExperiment/man/mdc.html));
   the MCID is the instrument's anchor-based value.
 
 - direction:
@@ -56,7 +64,7 @@ underlying MDC.
 ## See also
 
 [`plotChangeAnnotated()`](https://x-biosignal.github.io/PhysioReport/reference/plotChangeAnnotated.md),
-[`PhysioExperiment::mdc()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mdc.html)
+[`PhysioExperiment::mdc()`](https://rdrr.io/pkg/PhysioExperiment/man/mdc.html)
 
 ## Examples
 

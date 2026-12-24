@@ -15,7 +15,23 @@ install.packages("PhysioReport",
   repos = c("https://x-biosignal.r-universe.dev", BiocManager::repositories()))
 ```
 
-Part of the x-biosignal rehabilitation-standard implementation plan.
+## Check the direction of change
+
+In this synthetic example, a higher score and lower pain both indicate
+improvement. The thresholds are illustrative. Classification describes
+the magnitude of the change. A positive `improvement` indicates benefit.
+
+``` r
+
+library(PhysioReport)
+changes <- annotateChange(c(score = 20, pain = 7), c(score = 31, pain = 4),
+                          mdc = c(5, 1), mcid = c(9, 2),
+                          direction = c("increase", "decrease"))
+changes
+stopifnot(identical(changes$change, c(11, -3)),
+          identical(changes$improvement, c(11, 3)))
+plotChangeAnnotated(changes)
+```
 
 ## Governance & support
 

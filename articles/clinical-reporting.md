@@ -47,8 +47,6 @@ knee_norm <- NormativeModel(
 set.seed(1)
 observed <- sin(seq(0, pi, length.out = 101)) + rnorm(101, 0, 0.05)
 plotNormativeBand(observed, knee_norm)
-#> Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-#> 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
 ```
 
 ![](clinical-reporting_files/figure-html/band-1.png)

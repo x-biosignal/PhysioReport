@@ -3,7 +3,7 @@
 Draws a Bland-Altman plot (mean vs. difference of paired measurements)
 with bias and limit-of-agreement reference lines. The statistics come
 from
-[`PhysioExperiment::blandAltman()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/blandAltman.html),
+[`PhysioExperiment::blandAltman()`](https://rdrr.io/pkg/PhysioExperiment/man/blandAltman.html),
 so the plotted lines exactly match the computed bias and limits of
 agreement.
 

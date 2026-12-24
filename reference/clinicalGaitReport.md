@@ -32,7 +32,7 @@ clinicalGaitReport(
 - norm:
 
   A `gait_norm`-like list (e.g. from
-  [`PhysioGaitNorm::loadGaitNorm()`](https://x-biosignal.github.io/PhysioGaitNorm//reference/loadGaitNorm.html))
+  [`PhysioGaitNorm::loadGaitNorm()`](https://x-biosignal.github.io/PhysioGaitNorm/reference/loadGaitNorm.html))
   with `$variables`, row-named `$mean` and `$sd` matrices (variables x
   cycle points), and optionally `$percent` and `$features` (for the
   GDI).
@@ -61,7 +61,7 @@ A patchwork composite (a `ggplot`-compatible object).
 
 [`gaitIndexDashboard()`](https://x-biosignal.github.io/PhysioReport/reference/gaitIndexDashboard.md),
 [`plotNormativeBand()`](https://x-biosignal.github.io/PhysioReport/reference/plotNormativeBand.md),
-[`PhysioMoCap::plotSymmetry()`](https://x-biosignal.github.io/PhysioMoCap//reference/plotSymmetry.html)
+[`PhysioMoCap::plotSymmetry()`](https://x-biosignal.github.io/PhysioMoCap/reference/plotSymmetry.html)
 
 ## Examples
 
